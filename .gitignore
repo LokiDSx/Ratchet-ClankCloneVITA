@@ -1,0 +1,13 @@
+# --- Copyrighted game data ---
+# Never commit the original jar, nor the RP1/RP2/RP3 resource banks taken from it.
+/roms/*.jar
+/roms/*.jad
+/extracted/
+/data/RP1
+/data/RP2
+/data/RP3
+
+# --- Build output ---
+/build_vita/
+*.log
+*.psp2dmp
