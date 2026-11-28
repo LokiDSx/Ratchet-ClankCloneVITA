@@ -2551,7 +2551,9 @@ void Game::clearHintFlag(int var0) {
     hintFlagsLow &= (~(1 << var0));
   } else {
     if (((var0 >= 20) && (var0 <= 51))) {
-      hintFlagsHigh &= (~(1 << (var0 - 32)));
+      // Java masks a shift count to its low 5 bits; C++ makes a negative count undefined, and on ARM
+      // "1 << -12" is 0, so the flag was never cleared and the hint re-fired on every frame.
+      hintFlagsHigh &= (~(1 << ((var0 - 32) & 31)));
     }
   }
 }
@@ -2560,7 +2562,7 @@ bool Game::hasHintFlag(int var0) {
   if (((var0 >= 0) && (var0 <= 19))) {
     return ((hintFlagsLow & (1 << var0)) != 0);
   } else {
-    return (((var0 < 20) || (var0 > 51)) ? false : ((hintFlagsHigh & (1 << (var0 - 32))) != 0));
+    return (((var0 < 20) || (var0 > 51)) ? false : ((hintFlagsHigh & (1 << ((var0 - 32) & 31))) != 0));
   }
 }
 
